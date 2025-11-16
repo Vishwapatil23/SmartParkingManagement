@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
+    <top>
+        <VBox styleClass="header">
+            <Label text="🅿️ Parking Management System" styleClass="title-label">
+                <font>
+                    <Font name="System Bold" size="28.0" />
+                </font>
+            </Label>
+            <Label text="Efficient Vehicle Parking Solution" styleClass="subtitle-label">
+                <font>
+                    <Font size="14.0" />
+                </font>
+            </Label>
+        </VBox>
+    </top>
+    
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="main-tab-pane">
+            <Tab text="🚗 Vehicle Entry">
+                <fx:include source="entry.fxml"/>
+            </Tab>
+            <Tab text="🚪 Vehicle Exit">
+                <fx:include source="exit.fxml"/>
+            </Tab>
+            <Tab text="📊 Parking Status">
+                <fx:include source="status.fxml"/>
+            </Tab>
+        </TabPane>
+    </center>
+    
+    <bottom>
+        <HBox styleClass="footer" alignment="CENTER">
+            <Label text="© 2025 Parking Management System | Developed by [(Vishwa and Calista )]" styleClass="footer-label"/>
+        </HBox>
+    </bottom>
+</BorderPane>

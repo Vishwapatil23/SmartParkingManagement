@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.parking.controller.EntryController" 
+      spacing="20" styleClass="content-pane">
+    
+    <padding>
+        <Insets top="30" right="50" bottom="30" left="50"/>
+    </padding>
+    
+    <Label text="Vehicle Entry Registration" styleClass="section-title">
+        <font>
+            <Font name="System Bold" size="20.0" />
+        </font>
+    </Label>
+    
+    <VBox spacing="15" styleClass="form-container">
+        <Label text="Vehicle Number" styleClass="field-label"/>
+        <TextField fx:id="vehicleNoField" promptText="Enter vehicle number (e.g., MH01AB1234)" 
+                   styleClass="custom-textfield"/>
+        
+        <Label text="Slot Number" styleClass="field-label"/>
+        <TextField fx:id="slotNoField" promptText="Enter slot number (1-100)" 
+                   styleClass="custom-textfield"/>
+        
+        <HBox spacing="15" alignment="CENTER">
+            <Button fx:id="submitButton" text="Park Vehicle" onAction="#handleEntry" 
+                    styleClass="primary-button" prefWidth="150"/>
+            <Button fx:id="clearButton" text="Clear" onAction="#clearFields" 
+                    styleClass="secondary-button" prefWidth="150"/>
+        </HBox>
+        
+        <Label fx:id="tokenLabel" styleClass="token-label" alignment="CENTER" 
+               maxWidth="Infinity">
+            <font>
+                <Font name="System Bold" size="16.0" />
+            </font>
+        </Label>
+        
+        <Label fx:id="messageLabel" styleClass="message-label" wrapText="true" 
+               alignment="CENTER" maxWidth="Infinity">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+    </VBox>
+    
+    <Region VBox.vgrow="ALWAYS"/>
+    
+    <VBox styleClass="info-box" spacing="5">
+        <Label text="ℹ️ Instructions:" styleClass="info-title">
+            <font>
+                <Font name="System Bold" size="14.0" />
+            </font>
+        </Label>
+        <Label text="• Enter the vehicle registration number" styleClass="info-text"/>
+        <Label text="• Select an available parking slot (1-100)" styleClass="info-text"/>
+        <Label text="• Token will be generated automatically" styleClass="info-text"/>
+        <Label text="• Keep the token for exit processing" styleClass="info-text"/>
+    </VBox>
+</VBox>

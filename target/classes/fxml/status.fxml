@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.parking.controller.StatusController" 
+      spacing="15" styleClass="content-pane">
+    
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <Label text="Parking Records" styleClass="section-title">
+            <font>
+                <Font name="System Bold" size="20.0" />
+            </font>
+        </Label>
+        
+        <Region HBox.hgrow="ALWAYS"/>
+        
+        <HBox spacing="15" alignment="CENTER">
+            <RadioButton fx:id="activeRadio" text="Active Only" styleClass="custom-radio"/>
+            <RadioButton fx:id="allRadio" text="All Records" styleClass="custom-radio"/>
+            <Button fx:id="refreshButton" text="🔄 Refresh" onAction="#loadData" 
+                    styleClass="secondary-button"/>
+        </HBox>
+    </HBox>
+    
+    <Label fx:id="statsLabel" styleClass="stats-label">
+        <font>
+            <Font name="System Bold" size="14.0" />
+        </font>
+    </Label>
+    
+    <TableView fx:id="statusTable" VBox.vgrow="ALWAYS" styleClass="custom-table">
+        <columns>
+            <TableColumn fx:id="vehicleColumn" text="Vehicle No" prefWidth="120"/>
+            <TableColumn fx:id="tokenColumn" text="Token" prefWidth="100"/>
+            <TableColumn fx:id="slotColumn" text="Slot" prefWidth="60"/>
+            <TableColumn fx:id="entryColumn" text="Entry Time" prefWidth="150"/>
+            <TableColumn fx:id="exitColumn" text="Exit Time" prefWidth="150"/>
+            <TableColumn fx:id="feeColumn" text="Fee" prefWidth="80"/>
+            <TableColumn fx:id="statusColumn" text="Status" prefWidth="100"/>
+        </columns>
+    </TableView>
+</VBox>

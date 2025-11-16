@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.parking.controller.ExitController" 
+      spacing="20" styleClass="content-pane">
+    
+    <padding>
+        <Insets top="30" right="50" bottom="30" left="50"/>
+    </padding>
+    
+    <Label text="Vehicle Exit Processing" styleClass="section-title">
+        <font>
+            <Font name="System Bold" size="20.0" />
+        </font>
+    </Label>
+    
+    <VBox spacing="15" styleClass="form-container">
+        <Label text="Vehicle Number" styleClass="field-label"/>
+        <TextField fx:id="vehicleNoField" promptText="Enter vehicle number" 
+                   styleClass="custom-textfield"/>
+        
+        <HBox spacing="15" alignment="CENTER">
+            <Button fx:id="processButton" text="Process Exit" onAction="#handleExit" 
+                    styleClass="primary-button" prefWidth="150"/>
+            <Button fx:id="clearButton" text="Clear" onAction="#clearFields" 
+                    styleClass="secondary-button" prefWidth="150"/>
+        </HBox>
+        
+        <VBox spacing="10" alignment="CENTER">
+            <Label fx:id="feeLabel" styleClass="fee-label">
+                <font>
+                    <Font name="System Bold" size="20.0" />
+                </font>
+            </Label>
+            
+            <Label fx:id="detailsLabel" styleClass="details-label">
+                <font>
+                    <Font size="14.0" />
+                </font>
+            </Label>
+        </VBox>
+        
+        <Label fx:id="messageLabel" styleClass="message-label" wrapText="true" 
+               alignment="CENTER" maxWidth="Infinity">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+    </VBox>
+    
+    <Region VBox.vgrow="ALWAYS"/>
+    
+    <VBox styleClass="info-box" spacing="5">
+        <Label text="💳 Payment Information:" styleClass="info-title">
+            <font>
+                <Font name="System Bold" size="14.0" />
+            </font>
+        </Label>
+        <Label text="• Parking Rate: ₹20 per hour" styleClass="info-text"/>
+        <Label text="• Minimum charge: 1 hour" styleClass="info-text"/>
+        <Label text="• Fee calculated automatically based on parking duration" styleClass="info-text"/>
+        <Label text="• Partial hours are rounded up to full hour" styleClass="info-text"/>
+    </VBox>
+</VBox>
